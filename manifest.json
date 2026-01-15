@@ -1,0 +1,39 @@
+{
+    "name": "My Gardenshelf",
+    "short_name": "Gardenshelf",
+    "description": "A magical place to track your books, series, movies and more!",
+    "start_url": "./index.html",
+    "scope": "./",
+    "id": "/",
+    "display": "standalone",
+    "background_color": "#FCE4EC",
+    "theme_color": "#F48FB1",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

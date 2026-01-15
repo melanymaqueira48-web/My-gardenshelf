@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F48FB1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>My Gardenshelf</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background medallion is set via CSS -->
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-decoration">✿ ❀ ✿ ❀ ✿</div>
+            <h1 class="app-title">My Gardenshelf</h1>
+            <div class="header-decoration">❀ ✿ ❀ ✿ ❀</div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="home">
+                <img src="assets/nav-fairy.png" class="nav-icon-img" alt="">
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-btn" data-page="add">
+                <img src="assets/nav-plus.png" class="nav-icon-img" alt="">
+                <span class="nav-label">Add</span>
+            </button>
+            <button class="nav-btn" data-page="profile">
+                <img src="assets/nav-butterfly.png" class="nav-icon-img" alt="">
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+
+        <!-- Pages Container -->
+        <main class="pages-container">
+            
+            <!-- HOME PAGE -->
+            <section class="page active" id="homePage">
+                <div class="page-header">
+                    <div class="search-box">
+                        <img src="assets/icon-search.png" class="search-icon-img" alt="">
+                        <input type="text" id="searchInput" placeholder="Search...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="categoryFilter" class="cute-select">
+                            <option value="all">All Categories</option>
+                        </select>
+                        <select id="ratingFilter" class="cute-select">
+                            <option value="all">All Ratings</option>
+                            <option value="5">♡ De mis favoritos</option>
+                            <option value="4">♡ Mucho</option>
+                            <option value="3">♡ Me gustó</option>
+                            <option value="2">♡ Poco</option>
+                            <option value="1">♡ Nada</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="items-grid" id="itemsGrid"></div>
+                
+                <div class="empty-state" id="emptyState">
+                    <h3>Your shelf is empty~</h3>
+                    <p>Add your first entry!</p>
+                </div>
+            </section>
+
+            <!-- ADD/EDIT PAGE -->
+            <section class="page" id="addPage">
+                <div class="form-card">
+                    <h2 class="form-title">
+                        <img src="assets/icon-flower-pink.png" class="title-wing left" alt="">
+                        <span id="formTitleText">New Entry</span>
+                        <img src="assets/icon-flower-pink.png" class="title-wing right" alt="">
+                    </h2>
+                    
+                    <form id="itemForm">
+                        <input type="hidden" id="editItemId">
+                        
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="itemTitle" required placeholder="What did you watch/read?">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cover Image</label>
+                            <div class="image-upload-options">
+                                <label class="file-upload-btn full-width">
+                                    <input type="file" id="itemImageFile" accept="image/*">
+                                    <span>Choose from Gallery</span>
+                                </label>
+                            </div>
+                            <div class="image-preview" id="imagePreview">
+                                <span class="preview-placeholder">Preview</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><img src="assets/bow.png" class="label-icon" alt=""> Category</label>
+                            <select id="itemCategory" required></select>
+                            <div class="add-category-inline">
+                                <input type="text" id="newCatName" placeholder="New category...">
+                                <button type="button" id="addCatBtn" class="mini-btn">+</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Times Rewatched</label>
+                            <div class="counter-input">
+                                <button type="button" class="counter-btn minus">−</button>
+                                <input type="number" id="itemRewatch" value="0" min="0" readonly>
+                                <button type="button" class="counter-btn plus">+</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><img src="assets/icon-heart-rating.png" class="label-icon" alt=""> How much did you like it?</label>
+                            <div class="rating-selector" id="ratingSelector">
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="1">
+                                    <span class="rating-label">Nada</span>
+                                </label>
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="2">
+                                    <span class="rating-label">Poco</span>
+                                </label>
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="3" checked>
+                                    <span class="rating-label">Me gustó</span>
+                                </label>
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="4">
+                                    <span class="rating-label">Mucho</span>
+                                </label>
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="5">
+                                    <span class="rating-label"><img src="assets/icon-star.png" class="rating-icon" alt=""> De mis favoritos</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><img src="assets/icon-butterfly-pink.png" class="label-icon" alt=""> Notes</label>
+                            <textarea id="itemNotes" rows="3" placeholder="Your thoughts~"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                            <button type="submit" class="btn-primary">
+                                <span class="btn-wings">༶</span>
+                                Save
+                                <span class="btn-wings">༶</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- PROFILE PAGE -->
+            <section class="page" id="profilePage">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-simple" id="avatarFrame">
+                            <img src="" alt="Avatar" id="avatarImage" class="avatar-img">
+                            <span id="avatarPlaceholder" class="avatar-placeholder">+</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="profileName" placeholder="Your cute name~">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Avatar</label>
+                            <div class="image-upload-options">
+                                <label class="file-upload-btn">
+                                    <input type="file" id="profileAvatarFile" accept="image/*">
+                                    <span>Choose from Gallery</span>
+                                </label>
+                                <span class="or-divider">or</span>
+                                <input type="url" id="profileAvatar" placeholder="Paste image URL...">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><img src="assets/icon-butterfly-pink.png" class="label-icon" alt=""> About Me</label>
+                            <textarea id="profileBio" rows="3" placeholder="Tell us about yourself~"></textarea>
+                        </div>
+
+                        <button type="button" class="btn-primary" id="saveProfileBtn">
+                            <span class="btn-wings">༶</span>
+                            Save Profile
+                            <span class="btn-wings">༶</span>
+                        </button>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalItems">0</span>
+                            <span class="stat-label">Entries</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalFavorites">0</span>
+                            <span class="stat-label">Favorites</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalRewatches">0</span>
+                            <span class="stat-label">Rewatches</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="manage-section">
+                    <button type="button" class="btn-secondary" id="manageCategoriesBtn">
+                        <img src="assets/bow.png" class="btn-icon" alt=""> Manage Categories
+                    </button>
+                </div>
+
+                <div class="backup-section">
+                    <h3 class="backup-title">Backup & Restore</h3>
+                    <div class="backup-buttons">
+                        <button type="button" class="btn-backup export" id="exportDataBtn">
+                            <span class="backup-icon">↓</span>
+                            Export Data
+                        </button>
+                        <label class="btn-backup import">
+                            <input type="file" id="importDataFile" accept=".json" hidden>
+                            <span class="backup-icon">↑</span>
+                            Import Data
+                        </label>
+                    </div>
+                    <p class="backup-hint">Export your data and save it to Google Drive or iCloud for backup</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Welcome Modal (First Time) -->
+    <div class="modal-overlay" id="welcomeModal">
+        <div class="modal cute-modal welcome-modal">
+            <div class="welcome-content">
+                <img src="assets/nav-fairy.png" class="welcome-icon" alt="">
+                <h2>Welcome to My Gardenshelf!</h2>
+                <div class="welcome-text">
+                    <p>✨ Your magical place to keep track of everything you love! ✨</p>
+                    <ul>
+                        <li>📚 Save all the books you've read</li>
+                        <li>📺 Remember every series you've watched</li>
+                        <li>🎬 Keep track of your favorite movies</li>
+                        <li>✨ Create your own custom categories!</li>
+                    </ul>
+                    <p class="fairy-quote">"Every story you finish becomes a treasure in your garden"</p>
+                </div>
+                <button class="btn-primary welcome-btn" id="welcomeBtn">
+                    Enter the Garden ✿
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Manager Modal -->
+    <div class="modal-overlay" id="categoryModal">
+        <div class="modal cute-modal">
+            <div class="modal-header">
+                <h2><img src="assets/nav-butterfly.png" class="modal-icon" alt=""> Categories</h2>
+                <button class="modal-close" id="closeCatModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="add-category-row">
+                    <input type="text" id="modalNewCatName" placeholder="New category...">
+                    <button type="button" id="modalAddCatBtn" class="btn-primary mini">Add</button>
+                </div>
+                <ul class="category-list" id="categoryList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal cute-modal small">
+            <div class="modal-body center">
+                <img src="assets/nav-butterfly.png" class="delete-modal-icon" alt="">
+                <p>Are you sure you want to delete this?</p>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="cancelDeleteBtn">No</button>
+                    <button class="btn-danger" id="confirmDeleteBtn">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('SW registered'))
+                .catch(err => console.log('SW registration failed:', err));
+        }
+    </script>
+</body>
+</html>
